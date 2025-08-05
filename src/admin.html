@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Sistema de Rifas</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="<?= getScriptUrl(); ?>?file=styles/main.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Sistema de Rifas</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Sorteios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Admin</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <ul class="nav nav-tabs" id="adminTabs">
+            <li class="nav-item">
+                <a class="nav-link active" data-bs-toggle="tab" href="#sorteios">Sorteios</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#vendas">Vendas</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#departamentos">Departamentos</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#revendedores">Revendedores</a>
+            </li>
+        </ul>
+
+        <div class="tab-content mt-3">
+            <!-- Aba de Sorteios -->
+            <div class="tab-pane fade show active" id="sorteios">
+                <button class="btn btn-primary mb-3" onclick="abrirModalSorteio()">Novo Sorteio</button>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Descrição</th>
+                                <th>Valor</th>
+                                <th>Data Início</th>
+                                <th>Data Fim</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sorteiosTable">
+                            <!-- Sorteios serão carregados aqui -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Aba de Vendas -->
+            <div class="tab-pane fade" id="vendas">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Sorteio</th>
+                                <th>Número</th>
+                                <th>Comprador</th>
+                                <th>WhatsApp</th>
+                                <th>Status</th>
+                                <th>Data</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vendasTable">
+                            <!-- Vendas serão carregadas aqui -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Aba de Departamentos -->
+            <div class="tab-pane fade" id="departamentos">
+                <button class="btn btn-primary mb-3" onclick="abrirModalDepartamento()">Novo Departamento</button>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Percentual</th>
+                                <th>Responsável</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="departamentosTable">
+                            <!-- Departamentos serão carregados aqui -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Aba de Revendedores -->
+            <div class="tab-pane fade" id="revendedores">
+                <button class="btn btn-primary mb-3" onclick="abrirModalRevendedor()">Novo Revendedor</button>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Contato</th>
+                                <th>Percentual</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="revendedoresTable">
+                            <!-- Revendedores serão carregados aqui -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Novo Sorteio -->
+    <div class="modal fade" id="sorteioModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Novo Sorteio</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="sorteioForm">
+                        <div class="mb-3">
+                            <label for="nomeSorteio" class="form-label">Nome</label>
+                            <input type="text" class="form-control" id="nomeSorteio" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="descricaoSorteio" class="form-label">Descrição</label>
+                            <textarea class="form-control" id="descricaoSorteio" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="valorNumero" class="form-label">Valor do Número</label>
+                            <input type="number" class="form-control" id="valorNumero" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="dataInicio" class="form-label">Data Início</label>
+                            <input type="datetime-local" class="form-control" id="dataInicio" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="dataFim" class="form-label">Data Fim</label>
+                            <input type="datetime-local" class="form-control" id="dataFim" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Criar Sorteio</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Carregar dados iniciais
+        function carregarDados() {
+            carregarSorteios();
+            carregarVendas();
+            carregarDepartamentos();
+            carregarRevendedores();
+        }
+
+        // Funções para carregar dados
+        function carregarSorteios() {
+            google.script.run
+                .withSuccessHandler(exibirSorteios)
+                .listarSorteios();
+        }
+
+        function carregarVendas() {
+            google.script.run
+                .withSuccessHandler(exibirVendas)
+                .listarVendas();
+        }
+
+        function carregarDepartamentos() {
+            google.script.run
+                .withSuccessHandler(exibirDepartamentos)
+                .listarDepartamentos();
+        }
+
+        function carregarRevendedores() {
+            google.script.run
+                .withSuccessHandler(exibirRevendedores)
+                .listarRevendedores();
+        }
+
+        // Funções para exibir dados
+        function exibirSorteios(sorteios) {
+            const tbody = document.getElementById('sorteiosTable');
+            tbody.innerHTML = sorteios.map(s => `
+                <tr>
+                    <td>${s.nome}</td>
+                    <td>${s.descricao}</td>
+                    <td>${formatarMoeda(s.valor)}</td>
+                    <td>${formatarData(s.dataInicio)}</td>
+                    <td>${formatarData(s.dataFim)}</td>
+                    <td>${s.status}</td>
+                    <td>
+                        <button class="btn btn-sm btn-warning" onclick="editarSorteio('${s.id}')">Editar</button>
+                        <button class="btn btn-sm btn-danger" onclick="excluirSorteio('${s.id}')">Excluir</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function exibirVendas(vendas) {
+            const tbody = document.getElementById('vendasTable');
+            tbody.innerHTML = vendas.map(v => `
+                <tr>
+                    <td>${v.sorteio}</td>
+                    <td>${v.numero}</td>
+                    <td>${v.comprador}</td>
+                    <td>${v.whatsapp}</td>
+                    <td>${v.status}</td>
+                    <td>${formatarData(v.data)}</td>
+                    <td>
+                        ${v.status === 'AGUARDANDO_CONFIRMACAO' ? `
+                            <button class="btn btn-sm btn-success" onclick="confirmarPagamento('${v.id}')">Confirmar</button>
+                            <button class="btn btn-sm btn-danger" onclick="rejeitarPagamento('${v.id}')">Rejeitar</button>
+                        ` : ''}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Funções de ação
+        function confirmarPagamento(idVenda) {
+            if (!confirm('Confirmar este pagamento?')) return;
+
+            google.script.run
+                .withSuccessHandler(function() {
+                    alert('Pagamento confirmado!');
+                    carregarVendas();
+                })
+                .withFailureHandler(function(error) {
+                    alert('Erro ao confirmar pagamento: ' + error);
+                })
+                .confirmarPagamento(idVenda);
+        }
+
+        function rejeitarPagamento(idVenda) {
+            if (!confirm('Rejeitar este pagamento?')) return;
+
+            google.script.run
+                .withSuccessHandler(function() {
+                    alert('Pagamento rejeitado!');
+                    carregarVendas();
+                })
+                .withFailureHandler(function(error) {
+                    alert('Erro ao rejeitar pagamento: ' + error);
+                })
+                .rejeitarPagamento(idVenda);
+        }
+
+        // Formulário de novo sorteio
+        document.getElementById('sorteioForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const dados = {
+                nome: document.getElementById('nomeSorteio').value,
+                descricao: document.getElementById('descricaoSorteio').value,
+                valor: parseFloat(document.getElementById('valorNumero').value),
+                dataInicio: new Date(document.getElementById('dataInicio').value),
+                dataFim: new Date(document.getElementById('dataFim').value)
+            };
+
+            google.script.run
+                .withSuccessHandler(function() {
+                    alert('Sorteio criado com sucesso!');
+                    document.getElementById('sorteioForm').reset();
+                    new bootstrap.Modal(document.getElementById('sorteioModal')).hide();
+                    carregarSorteios();
+                })
+                .withFailureHandler(function(error) {
+                    alert('Erro ao criar sorteio: ' + error);
+                })
+                .criarSorteio(dados.nome, dados.descricao, dados.valor, dados.dataInicio, dados.dataFim);
+        });
+
+        // Carregar dados ao iniciar
+        carregarDados();
+    </script>
+</body>
+</html>

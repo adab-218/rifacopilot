@@ -1,0 +1,18 @@
+# Node
+node_modules/
+npm-debug.log
+*.log
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/*
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Temporários
+*.tmp
+*.temp
